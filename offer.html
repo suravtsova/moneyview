@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MoneyView Premium — Free Access</title>
+<meta name="description" content="Redeem your MoneyView Premium offer code.">
+<style>
+body{margin:0;background:#F6FAF8;color:#0B1F17;font:17px/1.6 -apple-system,BlinkMacSystemFont,"Inter",system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:48px 20px 80px}
+h1{font-size:34px;line-height:1.2;margin:0 0 6px}
+h2{font-size:21px;margin:36px 0 8px}
+p,li{color:#2E4038}
+.lead{font-size:19px;color:#3D5248;margin:0 0 28px}
+.card{background:#fff;border-radius:16px;padding:20px 24px;margin:20px 0}
+a{color:#0B8A4E}
+.badge{display:inline-block;background:#E3F3EA;color:#0B8A4E;font-size:14px;font-weight:600;
+       padding:5px 12px;border-radius:999px;margin-bottom:14px}
+.cta{display:block;text-align:center;background:#0B8A4E;color:#fff;text-decoration:none;
+     font-size:18px;font-weight:600;padding:16px 24px;border-radius:14px;margin:4px 0 10px}
+.cta:hover{background:#0A7845}
+.code{font:600 22px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:2px;
+      background:#F2F7F4;border:1px dashed #BFD9CC;border-radius:12px;
+      padding:14px 18px;text-align:center;margin:0 0 16px;color:#0B1F17}
+ol{padding-left:22px}
+ol li{margin:10px 0}
+.features{list-style:none;padding:0;margin:0}
+.features li{padding:9px 0 9px 30px;position:relative;border-bottom:1px solid #EDF3F0}
+.features li:last-child{border-bottom:0}
+.features li::before{content:"✓";position:absolute;left:4px;color:#0B8A4E;font-weight:700}
+.note{font-size:15px;color:#5A7267}
+footer{margin-top:44px;font-size:15px;color:#5A7267}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<main>
+
+<span class="badge">Premium offer</span>
+<h1>MoneyView Premium, on us</h1>
+<p class="lead">Redeem your code and get every Premium feature unlocked — no card required to start.</p>
+
+<div class="card">
+  <div id="code-box" class="code hidden"></div>
+  <a id="redeem" class="cta" href="#">Redeem on this iPhone or iPad</a>
+  <p class="note" style="margin:0">Opens the App Store and applies the offer to your Apple Account.
+  MoneyView must be installed first — <a id="store-link" href="https://apps.apple.com/app/id6820941791">get it here</a>, it's free.</p>
+</div>
+
+<h2>What you unlock</h2>
+<div class="card">
+  <ul class="features">
+    <li>Unlimited accounts, budgets, savings goals and IOUs</li>
+    <li>Advanced reports — trends, cash flow and merchant breakdowns</li>
+    <li>Net worth, budget, bills and debt widgets</li>
+    <li>A dashboard you can reorder to match how you think</li>
+    <li>All financial insights</li>
+  </ul>
+</div>
+
+<h2 id="other">Other ways to redeem</h2>
+<ol>
+  <li><strong>Inside the app.</strong> Open MoneyView, go to <em>More → MoneyView Premium</em> and tap <em>Redeem a Promo Code</em>.</li>
+  <li><strong>In the App Store.</strong> Tap your profile picture in the top right, choose <em>Redeem Gift Card or Code</em>, then <em>Enter Code Manually</em>.</li>
+</ol>
+<p class="note">A code can be redeemed once, on one Apple Account. If it has already been used, the App Store will say so.</p>
+
+<h2>After the free period</h2>
+<p>The subscription continues at the regular price unless you cancel at least 24 hours before the free period ends. Cancel any time in your App Store account settings — and if you do, everything you've entered stays in the app, readable and exportable. You simply can't add beyond the free limits.</p>
+
+<footer>
+  <a href="index.html">Support</a> &nbsp;·&nbsp;
+  <a href="privacy.html">Privacy Policy</a> &nbsp;·&nbsp;
+  <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use</a>
+</footer>
+
+</main>
+
+<script>
+// ── Fill this in once the offer exists in App Store Connect ──────────────────
+// Copy the example redemption link from the offer's detail page and paste it here.
+// A one-time code is appended to the end of that link; a custom code works the same way.
+const REDEEM_BASE = "";
+// ─────────────────────────────────────────────────────────────────────────────
+
+// The page serves every campaign: share it as offer.html?code=SPRINGPROMO
+const code = new URLSearchParams(location.search).get("code");
+const link = document.getElementById("redeem");
+const box = document.getElementById("code-box");
+
+if (code) {
+  box.textContent = code;
+  box.classList.remove("hidden");
+}
+
+if (REDEEM_BASE) {
+  link.href = code ? REDEEM_BASE.replace(/\/$/, "") + "/" + encodeURIComponent(code) : REDEEM_BASE;
+} else {
+  // No link configured yet — point people at the two manual routes instead of a dead button.
+  link.href = "#other";
+  link.textContent = code ? "How to redeem this code" : "How to redeem your code";
+}
+</script>
+</body>
+</html>
